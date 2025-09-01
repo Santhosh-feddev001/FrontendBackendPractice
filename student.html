@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Marks Register</title>
+ <style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9f9f9;
+    padding: 40px;
+    color: #333;
+  }
+
+  h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+  }
+
+  .form-container {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 0 auto 40px auto;
+  }
+
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+  }
+
+  input[type="text"],
+  input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 10px 15px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+  }
+
+  button:hover {
+    background-color: #2980b9;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+  }
+
+  th {
+    background-color: #ecf0f1;
+    color: #2c3e50;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+</style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Student Marks Register</h2>
+    <form id="marksForm">
+      <label>Student Name:</label><br>
+      <input type="text" id="studentName" required><br><br>
+
+      <label>Register Number:</label><br>
+      <input type="text" id="registerNumber" required><br><br>
+
+      <label>Maths:</label><br>
+      <input type="number" id="maths" required><br><br>
+
+      <label>Physics:</label><br>
+      <input type="number" id="physics" required><br><br>
+
+      <label>Chemistry:</label><br>
+      <input type="number" id="chemistry" required><br><br>
+
+      <label>Computer Science:</label><br>
+      <input type="number" id="cs" required><br><br>
+
+      <button type="submit">Add to Register</button>
+    </form>
+  </div>
+
+  <table id="marksTable">
+    <thead>
+      <tr>
+        <th>Student Name</th>
+        <th>Register Number</th>
+        <th>Maths</th>
+        <th>Physics</th>
+        <th>Chemistry</th>
+        <th>Computer Science</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Entries will appear here -->
+    </tbody>
+  </table>
+
+  <script>
+    document.getElementById("marksForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("studentName").value;
+      const regNo = document.getElementById("registerNumber").value;
+      const maths = document.getElementById("maths").value;
+      const physics = document.getElementById("physics").value;
+      const chemistry = document.getElementById("chemistry").value;
+      const cs = document.getElementById("cs").value;
+
+      const table = document.getElementById("marksTable").getElementsByTagName("tbody")[0];
+      const newRow = table.insertRow();
+
+      newRow.innerHTML = `
+        <td>${name}</td>
+        <td>${regNo}</td>
+        <td>${maths}</td>
+        <td>${physics}</td>
+        <td>${chemistry}</td>
+        <td>${cs}</td>
+      `;
+
+      // Clear form after submission
+      document.getElementById("marksForm").reset();
+    });
+  </script>
+
+</body>
+</html>

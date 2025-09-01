@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+  button{
+    background-color: blue;
+    color: white;
+    border-radius: 5px;
+    text-align: center;
+    align-items: center;
+  }
+
+    .login-container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 300px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration:underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label for="username">Username:</label>
+      <input type="text" id="loginusername" name="username" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="loginpassword" name="password" required>
+
+      <button type="button" onclick="login()">Login</button>
+    </form>
+
+    <p>New user? <a href="register.html">Register here</a></p>
+    <p id="message" style="color: green;"></p>
+    <p id="error-message" style="color: red;"></p>
+  </div>
+
+  <script>
+    function login() {
+      // Clear previous messages
+      document.getElementById("message").textContent = "";
+      document.getElementById("error-message").textContent = "";
+
+      let user = document.getElementById("loginusername").value.trim();
+      let pass = document.getElementById("loginpassword").value.trim();
+
+      let storedUser = localStorage.getItem("username");
+      let storedPass = localStorage.getItem("password");
+
+      if (user === storedUser && pass === storedPass) {
+        document.getElementById("message").textContent = "Login Successful...";
+        // Delay redirect slightly to show message
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1000);
+      } else {
+        document.getElementById("error-message").textContent = "Invalid username or password!";
+      }
+    }
+  </script>
+</body>
+</html>
